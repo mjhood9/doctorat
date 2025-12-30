@@ -1,0 +1,7 @@
+package org.example.soutenancesservices.enums;
+
+
+public enum DefenseStatus {
+    BROUILLON, SOUMISE, PREREQUIS_EN_VALIDATION, PREREQUIS_VALIDES,
+    JURY_PROPOSE, EN_ATTENTE_RAPPORTS, AUTORISEE, PLANIFIEE, TERMINEE, REFUSEE
+}
