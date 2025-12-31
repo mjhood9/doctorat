@@ -1,0 +1,7 @@
+package org.example.inscriptionsservice.enums;
+
+
+public enum InscriptionStatus {
+    BROUILLON, SOUMIS, AVIS_DIRECTEUR_EN_ATTENTE, AVIS_DIRECTEUR_FAVORABLE,
+    AVIS_DIRECTEUR_DEFAVORABLE, VALIDATION_ADMIN_EN_ATTENTE, VALIDE, REJETE
+}

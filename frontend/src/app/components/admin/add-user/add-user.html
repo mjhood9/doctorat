@@ -1,0 +1,67 @@
+<div class="d-flex">
+  <app-adminnavbar></app-adminnavbar>
+
+  <div class="flex-grow-1 bg-light p-4">
+    <div class="container" style="max-width: 900px;">
+
+      <div class="mb-4">
+        <h3 class="fw-bold text-dark"><i class="bi bi-person-plus text-success me-2"></i>Nouveau Compte</h3>
+        <p class="text-muted small">Ajoutez un nouvel utilisateur à la plateforme et définissez son rôle.</p>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+          <form #userForm="ngForm">
+
+            <h6 class="text-success fw-bold text-uppercase mb-3 small">Informations Personnelles</h6>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Prénom</label>
+                <input type="text" name="firstName" ngModel class="form-control border-success-subtle bg-light" placeholder="Ex: Yassine" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Nom</label>
+                <input type="text" name="lastName" ngModel class="form-control border-success-subtle bg-light" placeholder="Ex: Amrani" required>
+              </div>
+            </div>
+
+            <h6 class="text-success fw-bold text-uppercase mb-3 small">Accès & Sécurité</h6>
+            <div class="row g-3 mb-4">
+              <div class="col-md-12">
+                <label class="form-label fw-semibold small">Adresse Email</label>
+                <div class="input-group">
+                  <input type="email" name="email" ngModel class="form-control border-success-subtle bg-light" placeholder="nom.prenom" required>
+                  <span class="input-group-text bg-success-subtle border-success-subtle text-success fw-bold">&#64;univ.ma</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Rôle</label>
+                <select name="role" ngModel class="form-select border-success-subtle bg-light" required>
+                  <option value="" disabled selected>Choisir un rôle...</option>
+                  <option value="ENCADRANT">Encadrant (Professeur)</option>
+                  <option value="ADMIN">Administrateur</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Mot de passe provisoire</label>
+                <input type="password" name="password" ngModel class="form-control border-success-subtle bg-light" placeholder="********" required>
+              </div>
+            </div>
+
+            <hr class="text-muted my-4 opacity-25">
+
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-light px-4 rounded-pill border" routerLink="/admin/user-list">
+                Annuler
+              </button>
+              <button type="submit" class="btn btn-success px-4 rounded-pill shadow-sm" [disabled]="!userForm.valid">
+                <i class="bi bi-check-lg me-2"></i>Créer l'utilisateur
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

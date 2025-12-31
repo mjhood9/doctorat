@@ -1,0 +1,63 @@
+<div class="d-flex">
+  <app-adminnavbar></app-adminnavbar>
+
+  <div class="flex-grow-1 bg-light p-4">
+    <div class="container" style="max-width: 900px;">
+
+      <div class="d-flex align-items-center mb-4">
+        <button class="btn btn-light rounded-circle shadow-sm me-3" routerLink="/admin/user-list">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <div>
+          <h3 class="fw-bold text-dark mb-0">Modifier l'Utilisateur</h3>
+          <p class="text-muted small mb-0">Mise à jour des informations de <span class="text-success fw-bold">Yassine Amrani</span></p>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4 border-top border-success border-4">
+        <div class="card-body p-4">
+          <form #editForm="ngForm">
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Prénom</label>
+                <input type="text" name="firstName" class="form-control border-success-subtle bg-light" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Nom</label>
+                <input type="text" name="lastName"  class="form-control border-success-subtle bg-light" required>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label fw-semibold small">Adresse Email (Identifiant)</label>
+                <div class="input-group">
+                  <input type="text" name="username" class="form-control border-success-subtle bg-light" readonly>
+                  <span class="input-group-text bg-light border-success-subtle text-muted">&#64;univ.ma</span>
+                </div>
+                <small class="text-muted">L'identifiant ne peut pas être modifié.</small>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Rôle</label>
+                <select name="role" class="form-select border-success-subtle bg-light" required>
+                  <option value="ENCADRANT">Encadrant</option>
+                  <option value="ADMIN">Administrateur</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Nouveau mot de passe</label>
+                <input type="password" name="password" ngModel class="form-control border-success-subtle bg-light" placeholder="Laissez vide pour ne pas changer">
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+              <button type="button" class="btn btn-light px-4 rounded-pill" routerLink="/admin/user-list">Annuler</button>
+              <button type="submit" class="btn btn-success px-5 rounded-pill shadow-sm">
+                <i class="bi bi-save me-2"></i>Enregistrer les modifications
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

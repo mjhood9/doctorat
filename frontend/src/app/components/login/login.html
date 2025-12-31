@@ -1,0 +1,33 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow-lg border-0" style="max-width: 400px; width: 100%; border-radius: 15px;">
+    <div class="card-body p-5">
+      <h2 class="text-center fw-bold mb-4 text-primary">Connexion</h2>
+
+      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm.value)">
+        <div class="mb-3">
+          <label class="form-label">Identifiant</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-person"></i></span>
+            <input type="text" name="identifier" ngModel class="form-control" placeholder="E-mail ou Pseudo" required>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Mot de passe</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-lock"></i></span>
+            <input type="password" name="password" ngModel class="form-control" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" [disabled]="!loginForm.valid">
+          Se connecter
+        </button>
+      </form>
+
+      <div class="text-center mt-4">
+        <p class="small text-muted">Pas encore de compte ? <a routerLink="/register" class="text-decoration-none">S'inscrire</a></p>
+      </div>
+    </div>
+  </div>
+</div>

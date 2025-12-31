@@ -1,0 +1,43 @@
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow-lg border-0" style="max-width: 500px; width: 100%; border-radius: 15px;">
+    <div class="card-body p-5">
+      <h2 class="text-center fw-bold mb-4 text-primary">Créer un compte</h2>
+
+      <form #regForm="ngForm" (ngSubmit)="onRegister(regForm.value)">
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small">Prénom</label>
+            <input type="text" name="firstName" ngModel class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small">Nom</label>
+            <input type="text" name="lastName" ngModel class="form-control" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small">Nom d'utilisateur</label>
+          <input type="text" name="username" ngModel class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small">E-mail</label>
+          <input type="email" name="email" ngModel class="form-control" placeholder="nom@exemple.com" required>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label small">Mot de passe</label>
+          <input type="password" name="password" ngModel class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" [disabled]="!regForm.valid">
+          S'inscrire
+        </button>
+      </form>
+
+      <div class="text-center mt-4">
+        <p class="small text-muted">Déjà inscrit ? <a routerLink="/login" class="text-decoration-none">Se connecter</a></p>
+      </div>
+    </div>
+  </div>
+</div>
